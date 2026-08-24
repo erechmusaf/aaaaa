@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרחב מאוזן - כלים לשימוש בריא במסכים</title>
+    <style>
+        :root {
+            --primary-color: #2c7a7b;
+            --primary-light: #e6fffa;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --white: #ffffff;
+            --gray-border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation Tabs */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        /* Content Sections */
+        .main-content {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Steps Accordion / Cards */
+        .step-card {
+            background: var(--bg-color);
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            padding: 1.25rem;
+            transition: transform 0.2s;
+        }
+
+        .step-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .device-guide {
+            margin-top: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .device-guide strong {
+            color: #4a5568;
+        }
+
+        /* Books Section */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .book-card {
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .book-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .book-card p {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.25rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #234e52;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e0;
+        }
+
+        /* Contact & About Section */
+        .about-bio {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-details {
+            background: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .tab-btn {
+                padding: 1rem 0.75rem;
+                font-size: 0.95rem;
+            }
+            .tab-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>מרחב מאוזן</h1>
+        <p>כלים מעשיים וליווי לשימוש בריא, מושכל ומאוזן במסכים</p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab(event, 'steps-tab')">צעדים מעשיים</button>
+        <button class="tab-btn" onclick="switchTab(event, 'books-tab')">ספרים דיגיטליים</button>
+        <button class="tab-btn" onclick="switchTab(event, 'contact-tab')">צור קשר ואודות</button>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- לשונית 1: צעדים מעשיים -->
+        <div id="steps-tab" class="tab-content active">
+            <h2>צעדים מעשיים להפחתת זמן מסך ושימוש בריא</h2>
+            <p style="margin-bottom: 1.5rem; color: #4a5568;">הנה רשימת פעולות ממוקדות שניתן ליישם מיד. לכל צעד מצורפים הסברים טכניים עבור המכשירים השונים:</p>
+
+            <div class="step-card">
+                <div class="step-title">1. סינון אור כחול</div>
+                <p>הפחתת פליטת האור הכחול בשעות הערב משפרת דרמטית את איכות השינה והירדמות מהירה יותר.</p>
+                <div class="device-guide"><strong>אייפון (iPhone):</strong> הגדרות > תצוגה ובהירות > Night Shift (הגדר שעות הפעלה אוטומטיות).</div>
+                <div class="device-guide"><strong>סמסונג / אנדרואיד:</strong> הגדרות > תצוגה > מגן נוחות / סינון אור כחול (Eye Comfort Shield).</div>
+                <div class="device-guide"><strong>ווינדוס (Windows):</strong> הגדרות > מערכת > תצוגה > תאורת לילה (Night light).</div>
+                <div class="device-guide"><strong>מק (Mac):</strong> הגדרות מערכת > צגים > Night Shift.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">2. השתקת התראות</div>
+                <p>מניעת קטיעות בלתי פוסקות והשתלטות של אפליקציות על הקשב והריכוז שלנו במהלך היום.</p>
+                <div class="device-guide"><strong>אייפון ואנדרואיד:</strong> הגדרות > התראות > בחירת אפליקציה וביטול האפשרות להצגת התראות מסך נעילת / באנרים, או מעבר למצב "נא לא להפריע" (Focus / Do Not Disturb).</div>
+                <div class="device-guide"><strong>מחשב (Windows/Mac):</strong> הגדרות מערכת > התראות ומערכת (Notifications) וכיבוי התראות מיישומים לא חיוניים.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">3. ביטול רטט במגע</div>
+                <p>רטט תמידי מייצר תחושת דחיפות מדומה ומעודד אותנו לבדוק את המכשיר שוב ושוב ללא סיבה מוצדקת.</p>
+                <div class="device-guide"><strong>אייפון:</strong> הגדרות > צלילים והפטיקה (Sounds & Haptics) > ביטול רטט במצב צלצול / שקט.</div>
+                <div class="device-guide"><strong>סמסונג / אנדרואיד:</strong> הגדרות > צלילים ורטט > עוצמת קול / רטט מערכת וביטול משוב מגע (Haptic feedback).</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">4. שימוש בנרתיק ספר (תיק סגור / כיסוי קשיח)</div>
+                <p>יצירת מחסום פיזי קטן שמונע שליפה אוטומטית של הטלפון מהכיס או מהתיק בכל רגע של שעמום או המתנה בתור.</p>
+                <div class="device-guide"><strong>הסבר טכני:</strong> פתרון פיזי טהור. בחירה בכיסוי עור או פאוץ' סגור המאחסן את הטלפון בתוך התיק ולא בכיס הנגיש, כך שכל שליפה דורשת פעולה מודעת ומאומצת יותר.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">5. אכסון המכשיר בזמן ארוחות</div>
+                <p>החזרת הנוכחות החברתית והמשפחתית לשולחן האוכל והפחתת הסחות דעת בזמן האוכל.</p>
+                <div class="device-guide"><strong>הסבר טכני:</strong> קביעת "עמדת טעינה מרכזית" מחוץ לשולחן האוכל (למשל במטבח או על שידה בצד) טרם תחילת הארוחה, בשילוב השתקת צלילים מלאה.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">6. הנחת המכשיר כשהמסך פונה כלפי מטה</div>
+                <p>מניעת חשיפה להבהובים או הקפצות מסך שמושכים את תשומת הלב שלנו בזמן שאנו עוסקים במשימות אחרות.</p>
+                <div class="device-guide"><strong>הסבר טכני:</strong> פעולה פיזית פשוטה שמונעת מחיישני התאורה והמסך לפתות אותנו במבטים חטופים. ניתן לשלב עם הפעלת מצב "הפוך להשתקה" (Flip to Silence) באנדרואיד.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">7. שימוש בחוסם פרסומות</div>
+                <p>הורדת רמת הגירויים הויזואליים המנצחים על תשומת הלב שלנו ברשת וגורמים לגלישה מבוססת דופמין.</p>
+                <div class="device-guide"><strong>דפדפנים (מחשב ונייד):</strong> התקנת הרחבות מוכרות ובטוחות לחסימת פרסומות (כמו uBlock Origin) בחנויות ההרחבות של Chrome, Firefox או Safari.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">8. סינון תכנים פוגעניים וגזלני זמן</div>
+                <p>יצירת סביבה דיגיטלית בטוחה, נקייה ומותאמת אישית שמונעת כניסה ללולאות גלישה אינסופיות (כמו פיד-אינסופי).</p>
+                <div class="device-guide"><strong>במכשירים ניידים:</strong> שימוש בהגדרות "זמן מסך" (Screen Time באייפון) או "רווחה דיגיטלית" (Digital Wellbeing באנדרואיד) לחסימת אפליקציות ממכרות בשעות מסוימות.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">9. שימוש בתצוגה כהה (Dark Mode)</div>
+                <p>הקטנת העומס הוויזואלי והבהירות האגרסיבית של המסך, במיוחד בסביבה חשוכה.</p>
+                <div class="device-guide"><strong>אייפון ואנדרואיד:</strong> הגדרות > תצוגה > בחירה במצב "כהה" (Dark).</div>
+                <div class="device-guide"><strong>מחשב (Windows/Mac):</strong> הגדרות > התאמה אישית / צבעים > בחירת מצב כהה למערכת ההפעלה ולאפליקציות.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">10. הפחתת בהירות המסך</div>
+                <p>הורדת רמת התאורה הכללית של המסך ידנית לרמה הנדרשת בלבד, לחסכון בסוללה ולהפחתת עייפות עיניים.</p>
+                <div class="device-guide"><strong>בכל המכשירים:</strong> גלילת תפריט הגישה המהירה (מלמעלה למטה במסכים ניידים או במרכז הבקרה במחשב) והסטת סרגל הבהירות למינימום הנוח לעין.</div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-title">11. הוצאת מסכים מחדרי שינה</div>
+                <p>הגנה על מרחב המנוחה הקדוש ביותר בבית ומניעת שימוש בטלפון רגע לפני השינה ומיד עם היקיצה.</p>
+                <div class="device-guide"><strong>הסבר טכני:</strong> רכישת שעון מעורר אנלוגי פשוט לחדר השינה, וטעינת הטלפון הנייד בלילה אך ורק בסלון או במסדרון מחוץ לחדר השינה.</div>
+            </div>
+        </div>
+
+        <!-- לשונית 2: ספרים דיגיטליים -->
+        <div id="books-tab" class="tab-content">
+            <h2>ספרים דיגיטליים להתפתחות ומודעות דיגיטלית</h2>
+            <p>בלשונית זו יעלו בהמשך 5 ספרים דיגיטליים מקצועיים. בינתיים, תוכל להתרשם ממבנה התצוגה:</p>
+
+            <div class="books-grid">
+                <div class="book-card">
+                    <h3>ספר 1: השליטה בחזרה</h3>
+                    <p>מדריך מעשי לניCוח ההרגלים הדיגיטליים מחדש.</p>
+                    <button class="btn" onclick="alert('הספר יעלה בקרוב לאתר!')">קריאה אונליין</button>
+                    <button class="btn btn-secondary" onclick="alert('הספר יעלה בקרוב לאתר!')">הורדת קובץ</button>
+                </div>
+                <div class="book-card">
+                    <h3>ספר 2: מרחב נקי</h3>
+                    <p>איך לעצב מחדש את סביבת הבית והמסכים שלכם.</p>
+                    <button class="btn" onclick="alert('הספר יעלה בקרוב לאתר!')">קריאה אונליין</button>
+                    <button class="btn btn-secondary" onclick="alert('הספר יעלה בקרוב לאתר!')">הורדת קובץ</button>
+                </div>
+                <div class="book-card">
+                    <h3>ספר 3: קשב בעידן פזורה</h3>
+                    <p>כלים קוגניטיביים להתמודדות עם הסחות דעת.</p>
+                    <button class="btn" onclick="alert('הספר יעלה בקרוב לאתר!')">קריאה אונליין</button>
+                    <button class="btn btn-secondary" onclick="alert('הספר יעלה בקרוב לאתר!')">הורדת קובץ</button>
+                </div>
+                <div class="book-card">
+                    <h3>ספר 4: חופש דיגיטלי למשפחות</h3>
+                    <p>מדריך להורים לניהול מסכים נכון בבית.</p>
+                    <button class="btn" onclick="alert('הספר יעלה בקרוב לאתר!')">קריאה אונליין</button>
+                    <button class="btn btn-secondary" onclick="alert('הספר יעלה בקרוב לאתר!')">הורדת קובץ</button>
+                </div>
+                <div class="book-card">
+                    <h3>ספר 5: יומן מסע אישי</h3>
+                    <p>תרגילים לכתיבה ורפלקציה על זמן המסך שלך.</p>
+                    <button class="btn" onclick="alert('הספר יעלה בקרוב לאתר!')">קריאה אונליין</button>
+                    <button class="btn btn-secondary" onclick="alert('הספר יעלה בקרוב לאתר!')">הורדת קובץ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- לשונית 3: צור קשר ואודות -->
+        <div id="contact-tab" class="tab-content">
+            <h2>אודות וצור קשר</h2>
+            
+            <div class="about-bio">
+                <p>נעים להכיר, אני מומחה לליווי וייעוץ בניהול קשב ושימוש מושכל בטכנולוגיה. בהכשרתי המקצועית אני מלווה יחידים, משפחות וארגונים למציאת האיזון הנכון בין העולם הדיגיטלי לחיים האמיתיים, תוך הקניית כלים מעשיים מבוססי מדע ופסיכולוגיה התנהגותית.</p>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin-top: 1.5rem;">סרטון היכרות לדוגמה</h3>
+            <div class="video-container">
+                <!-- ניתן להחליף את הקישור לסרטון יוטיוב אמיתי שלך -->
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="סרטון לדוגמה" allowfullscreen></iframe>
+            </div>
+
+            <div class="contact-details">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.75rem;">פרטים ליצירת קשר</h3>
+                <p>📞 <strong>טלפון:</strong> <a href="tel:050-0000000" style="color: var(--primary-color); text-decoration: none;">050-0000000</a></p>
+                <p>📧 <strong>אימייל:</strong> <a href="mailto:example@domain.com" style="color: var(--primary-color); text-decoration: none;">example@domain.com</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>כל הזכויות שמורות © מרחב מאוזן 2026</p>
+    </footer>
+
+    <script>
+        function switchTab(evt, tabId) {
+            // הסתרת כל הלשוניות
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+
+            // הסרת המחלקה Active מכל הכפתורים
+            const buttons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
+            // הצגת הלשונית הנוכחית והדגשת הכפתור
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
